@@ -123,17 +123,16 @@ describe('DSH 插件清单', () => {
       expect(readme).not.toContain('share-selection.en.webp')
       expect(readme).not.toContain('@dsh-external/dsh-share')
       expect(readme).not.toContain('v0.1.0')
+      expect(readme).not.toContain('dshfind.com')
     }
 
     expect(chineseReadme).toContain('npm 上的 `dsh-share` 停留在 0.5.0')
     expect(chineseReadme).toContain('不扫描也不改按钮栏 DOM')
     expect(chineseReadme).toContain('不依赖 CSS Module 生成的类名')
     expect(chineseReadme).toContain('`^0.2.3-alpha.2 \\|\\| ^0.3.0-rc.1`')
-    expect(chineseReadme).toContain('[dshfind.com](https://dshfind.com) DSH 插件超市')
 
     expect(englishReadme).toContain('stuck at 0.5.0')
     expect(englishReadme).toContain('do not scan or modify the action bar DOM')
     expect(englishReadme).toContain('does not depend on CSS Module class names')
-    expect(englishReadme).toContain('[dshfind.com](https://dshfind.com) DSH plugin marketplace')
   })
 })

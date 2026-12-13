@@ -101,7 +101,3 @@ This project is a derivative of [hellodigua/dsh-share](https://github.com/hellod
 ## License
 
 [MIT](./LICENSE). Licenses of dependencies inlined into the browser bundle are listed in [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).
-
-## Links
-
-Listed in the [dshfind.com](https://dshfind.com) DSH plugin marketplace.
