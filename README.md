@@ -2,67 +2,80 @@
 
 简体中文 | [English](./README.en.md)
 
-DSH 对话分享插件，分享单轮或多轮对话，可导出为图片或 Markdown。
+把 DeepSeek Harness 里的一段问答，做成可以直接发出去的图片、Markdown、HTML，或者一条机密 Gist。
 
-和 DeepSeek 网页端一致的多选交互，操作体验完全一致。
+![多轮问答选择：勾选框与底部操作栏](./assets/readme/share-selection.webp)
 
-![dsh-share 多轮问答选择](./assets/readme/share-selection.webp)
+![生成图片：宽度、字号、过程开关与实时预览](./assets/readme/share-dialog.webp)
 
-生成图片前可调整宽度、字号和过程显示，完成后可下载或复制图片。
+## 能做什么
 
-![dsh-share 生成图片](./assets/readme/share-dialog.webp)
+**选**
+- 从会话头部的分享按钮进入选择模式，默认全选；单轮的分享按钮只预选当前问答
+- 问题与回答两侧联动勾选，点击正文也能整组选中，支持不连续选择
+- 勾选框在长内容滚动时吸附，到当前分组末尾再让位
 
-## 功能
+**出**
+- 图片：手机 / 平板 / 电脑三档宽度，标准 / 大 / 超大字号，可勾选「不展示过程」只留问答
+- 按完整问答分页，当前页达到 4096 CSS 像素后才换页；可翻页预览、复制或下载单页，也能一次导出全部页面的 ZIP，末尾过短的页会并入前页
+- 默认 2 倍导出；图片过大时自动降到 1 倍或 0.5 倍以保住完整内容，仍失败会明确提示并建议改用 Markdown
+- Markdown 与 HTML 走「下载」旁的格式菜单；HTML 自带主题配色快照，文字、代码、表格离线可读，图片尽量内嵌，取不到的资源留占位
+- 文件名统一为 `dsh-对话标题`，多页追加 `-01`、`-02`；非法字符会被清理，过长截短，无标题时用时间戳
 
-- 从右上角进入问答选择模式，默认全选
-- 每轮的分享按钮也会进入选择模式，并只预选当前问答
-- 问题和回答两侧都有联动勾选框，也可直接点击内容整组选择，支持不连续选择
-- 勾选框会在长内容滚动时吸附在页面上，到当前问题或回答末尾再移出
-- 可复制图片、下载 PNG 或 Markdown
-- 支持一键分享为机密 GitHub Gist（Secret Gist）并自动复制链接，内容保存在用户自己的 GitHub 账号名下；提供“Gist 记录”管理面板，可随时查看历史分享、复制链接或彻底删除（返回 404）。用户 Token 仅保存在本地浏览器，只需最小 gist 权限。
-- 下载文件使用 `dsh-对话标题` 命名；多张图片添加 `-01`、`-02` 等页码。标题中的非法字符会被清理，过长标题截短，无标题时使用日期时间。
-- 选择模式下使用“下载”旁的格式菜单选择 Markdown 或 HTML，再点击下载；“生成分享图片”独立保留。HTML 采用轻量会话布局、用户气泡及官方 Markdown 核心排版规则，保留可用的主题配色快照；文字、代码和表格可离线阅读，图片及表情尽量内嵌，无法内嵌的资源显示占位提示。不包含宿主脚本、交互控件或内部标识；SVG 等非栅格图片不内嵌。
-- 保留 Markdown、代码块、表格、图片和工具调用摘要
-- 可调整图片宽度和字号，长图支持滚动预览
-- 按完整问答顺序分页：当前页不足 4096 CSS 像素时继续加入下一整组，达到或超过目标后再换页。支持翻页预览、复制和下载当前页；“下载全部”一次保存包含所有分页 PNG 的 ZIP，包内图片按页码命名，图片总大小上限为 512 MiB。末尾仅含一组且低于 1024 CSS 像素的短页并入前页，总共只选一组时保留单页。页面允许超过目标高度，不裁切内容
-- 默认以 2 倍比例导出；图片过大或生成失败时，会尝试降低到 1 倍或 0.5 倍以保留完整内容。仍无法生成时明确提示失败，可减小字号、减少内容或导出 Markdown
-- 可勾选“不展示过程”，只保留提问和最终回答
+**分享**
+- 一键发布为机密 Gist（Secret Gist），成功后自动把链接放进剪贴板
+- 内容直接落在你自己的 GitHub 账号下，Token 只存在浏览器 LocalStorage，只要求 `gist` 权限，不经任何第三方服务器
+- 内置「Gist 记录」面板：查看历史、复制链接、彻底删除（删除后链接立即 404）
 
-### GitHub Gist 分享与管理
+日常聊天里只有分享按钮这点开销；选择处理与图片生成只在你真正分享时才启动。
 
-- **机密分享（Secret Gist）**：可将选中的对话一键作为 Markdown 发布为不可搜索、无索引的机密 Gist，发布成功后自动复制链接。
-- **账号名下资产**：通过本地配置的 GitHub Personal Access Token（仅需最小 `gist` 权限）直接发布到自己的 GitHub 账号，Token 仅保存在本地 LocalStorage，不经过任何第三方服务器中转。
-- **Gist 记录与彻底删除**：内置管理面板，可查看所有已分享的 Gist 列表，支持一键彻底物理删除（删除后链接全网立即 404）。具备强校验无缓存与已删除状态即时同步机制，杜绝残留。
+## 安装
 
-性能测试：日常聊天仅保留分享按钮等轻量开销；选择处理和图片生成只在使用分享功能时启动，并针对多轮对话做了优化。
-
-## 快速安装
-
-使用 DSH CLI 把插件加入 Web Profile，然后重启 `dsh web`：
+本仓库通过 **GitHub Release** 分发。npm 上的 `dsh-share` 停留在 0.5.0，不支持 DSH 0.3，请不要用 `add dsh-share` 安装。
 
 ```sh
-dsh plugin --profile web add dsh-share
+dsh plugin --profile web add github:luckykong/dsh-share#v0.7.1
 ```
 
-## 其他安装方式
-
-安装指定的 GitHub 版本：
+桌面端把 profile 换成 `desktop`：
 
 ```sh
-dsh plugin --profile web add github:luckykong/dsh-share#v0.6.0
+dsh plugin --profile desktop add github:luckykong/dsh-share#v0.7.1
 ```
 
-安装本地源码：
+装完**重启 DSH**。客户端 bundle 在宿主启动时装载，只刷新页面不会生效。
+
+其他方式：
 
 ```sh
+# 指定其它版本
+dsh plugin --profile web add github:luckykong/dsh-share#v0.7.0
+
+# 本地源码（开发用）
 dsh plugin --profile web add /absolute/path/to/dsh-share
 ```
 
-修改源码后，先运行 `corepack pnpm build`，再使用 `dsh plugin --profile web add --force /absolute/path/to/dsh-share` 刷新插件。
+改完源码先 `corepack pnpm build`，再用 `dsh plugin --profile web add --force /absolute/path/to/dsh-share` 刷新。
+
+## 兼容性
+
+| dsh-share | DeepSeek Harness | 说明 |
+|---|---|---|
+| 0.7.x | `^0.2.3-alpha.2 \|\| ^0.3.0-rc.1` | 随 DSH 一起跑 React 19，开发基线 `0.3.0-rc.1` |
+| 0.6.x | `^0.1.7-rc.2 \|\| ^0.2.0-rc.2` | 老版本 DSH 用这一支，React 18 |
+
+分享入口使用官方 `conversation.chat.assistant-actions` 与 `conversation.session.header.utilities` 插槽，不扫描也不改按钮栏 DOM。多选模式靠 `data-chat-flow-kind` 这类稳定的 `data-*` 属性插入勾选框，不依赖 CSS Module 生成的类名；DSH 改动对话结构后可能需要同步适配。
+
+## 已知限制
+
+- 复制图片要浏览器授予剪贴板权限，没权限时仍可下载
+- 取不到的远程图片以透明占位跳过
+- 只能选页面已加载的完整问答，更早的内容请先向上滚动加载
+- 正在流式输出的回答也会被如实导出，分享前请等这一轮结束
 
 ## 开发
 
-项目不依赖本机 DSH checkout 即可安装依赖、运行测试和构建：
+不依赖本机 DSH checkout 即可安装依赖、跑测试和构建：
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -71,33 +84,23 @@ corepack pnpm test
 corepack pnpm build
 ```
 
-也可以用一条命令执行完整检查：
+一条命令跑完整检查：
 
 ```sh
 corepack pnpm verify
 ```
 
-`lib/` 是 DSH 直接加载的交付物，需要和源码一起提交。修改 `src/` 后，请重新构建并确认 `lib/` 已同步更新。
+`lib/` 是 DSH 直接加载的交付物，要和源码一起提交；改过 `src/` 后请重新构建并确认 `lib/` 已同步。
 
-发布前使用 `corepack pnpm release:check` 校验 npm 包边界，GitHub → npm 的自动化约定见 [RELEASING.md](https://github.com/hellodigua/dsh-share/blob/main/RELEASING.md)。
+发版流程见 [RELEASING.md](./RELEASING.md)，发布前用 `corepack pnpm release:check` 校验包边界。
 
-## 兼容性
+## 与上游的关系
 
-开发基线为 `@deepseek-ai/dsh 0.3.0-rc.1`，运行时依赖范围为 `^0.2.3-alpha.2 || ^0.3.0-rc.1`（React 19）。0.2.2-rc.5 及更早的 DSH 请使用 dsh-share 0.6.0。分享入口使用官方 `conversation.chat.assistant-actions` 和 `conversation.session.header.utilities` 插槽，不扫描或修改按钮栏 DOM。多选模式通过 `data-chat-flow-kind` 等稳定的 `data-*` 属性添加选择框，不依赖 CSS Module 生成的类名；DSH 调整对话结构后可能需要同步适配。
-
-## 已知限制
-
-- 复制图片需要浏览器授予剪贴板权限，权限不足时仍可下载图片。
-- 无法读取的远程资源会以透明占位跳过。
-- 只能选择页面已经加载的完整问答；需要更早内容时，请先向上滚动加载。
-
-## 致谢与衍生说明
-
-本项目基于 [hellodigua/dsh-share](https://github.com/hellodigua/dsh-share) 并在 MIT 开源许可证下进行二次开发与功能扩展，感谢原作者 @hellodigua 的优秀架构设计。
+本项目是 [hellodigua/dsh-share](https://github.com/hellodigua/dsh-share) 的二次开发：在原有架构上补了 GitHub Gist 分享与管理、Markdown/HTML 导出、分页导出，并跟进 DSH 0.2、0.3 的接口演进。上游的架构设计是这一切的起点，感谢 @hellodigua。
 
 ## License
 
-项目使用 [MIT](LICENSE) 许可证。浏览器 bundle 内联依赖的许可证见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+[MIT](./LICENSE)。浏览器 bundle 内联依赖的许可证见 [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md)。
 
 ## 友情链接
 

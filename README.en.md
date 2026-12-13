@@ -2,67 +2,80 @@
 
 [简体中文](./README.md) | English
 
-Share DSH Q&As or selected conversation groups as PNG or Markdown.
+Turn any exchange in DeepSeek Harness into something you can actually send: an image, Markdown, HTML, or a secret Gist.
 
-Multi-select Q&As with the same interaction and experience as the DeepSeek web app.
+![Selecting turns: checkboxes and the action bar](./assets/readme/share-selection.webp)
 
-![dsh-share multi-turn Q&A selection](./assets/readme/share-selection.en.webp)
+![Generate image: width, font size, process toggle, live preview](./assets/readme/share-dialog.webp)
 
-Adjust the image width, font size, and process visibility before downloading or copying the result.
+## What it does
 
-![dsh-share image generation](./assets/readme/share-dialog.en.webp)
+**Pick**
+- Share from the session header to enter selection mode with everything selected; the per-turn button preselects just that exchange
+- Question and answer sides stay in sync, clicking the body toggles the whole group, and non-contiguous selections work
+- Checkboxes stick while long content scrolls, then step aside at the end of their group
 
-## Features
+**Produce**
+- Images: phone / tablet / desktop widths, standard / large / extra-large text, and a "hide process" switch that keeps only the Q&A
+- Pagination follows whole exchanges: a page grows until it passes 4096 CSS pixels, then breaks. Page through the preview, copy or download one page, or export every page as a ZIP; a short trailing page folds into the previous one
+- 2× export by default; oversized images fall back to 1× or 0.5× to keep the content complete, and a genuine failure says so and suggests Markdown
+- Markdown and HTML export live in the format menu next to Download. HTML carries a theme snapshot, keeps text, code and tables readable offline, inlines images when it can, and leaves placeholders for resources it cannot fetch
+- Files are named `dsh-<title>`, with `-01`, `-02` appended for multiple pages; illegal characters are stripped, long titles trimmed, and untitled sessions fall back to a timestamp
 
-- Enters Q&A selection from the top-right action, with all groups selected by default
-- The share action below any turn opens the same selection mode with only that Q&A preselected
-- Shows linked checkboxes beside both the question and answer, lets you click content to select a group, and supports non-contiguous selection
-- Keeps a checkbox visible while scrolling through long content, then lets it leave at that question or answer's boundary
-- Supports image copy, PNG download, and Markdown download
-- Supports one-click sharing as a secret GitHub Gist with link auto-copied to the clipboard, saved under your own GitHub account. Includes a “Gists” management dialog to view shared Gists, copy links, or permanently delete them (returning a 404). Your token is saved only in the local browser and requires only the minimal gist scope.
-- Downloads use `dsh-conversation title`, with `-01`, `-02`, etc. for multiple images. Invalid filename characters are sanitized, long titles are shortened, and a timestamp is used when no title is available.
-- In selection mode, choose Markdown or HTML from the format menu next to Download, then download the selected format. Create image remains a separate action. HTML uses a lightweight conversation layout, user bubbles, and core official Markdown styling, preserving available theme color snapshots. Text, code, and tables work offline; images and emoji are embedded where possible, with placeholders for unavailable images. Host scripts, interactive controls, and internal identifiers are excluded. Non-raster images such as SVG are not embedded.
-- Packs complete Q&A groups in order into PNGs: while the current page is below 4096 CSS pixels, it accepts the next complete group; a new page starts once the target is reached or exceeded. Supports per-page preview, copy, and download. “Download all” saves one ZIP containing every numbered PNG, with a 512 MiB limit on total image size. A final page containing just one group and measuring less than 1024 CSS pixels is merged into the previous page. Selecting only one group keeps a single page. Pages may exceed the target height without cropping content.
-- Exports at 2× resolution by default, trying 1× or 0.5× for oversized images or failed renders while keeping the full content. If generation still fails, an error suggests reducing the font size or content, or exporting Markdown.
-- Preserves Markdown, code blocks, tables, images, and tool call summaries
-- Supports adjustable image widths and font sizes, with a scrollable preview for long images
-- Can hide reasoning and tool calls, leaving only the question and final answer
+**Share**
+- One click publishes a secret Gist and copies the link
+- The content lives in your own GitHub account; the token stays in browser LocalStorage, needs only the `gist` scope, and never passes through a third-party server
+- A built-in Gist panel lists past shares, copies links, and deletes them for real (the URL 404s immediately)
 
-### GitHub Gist Sharing & Management
+Day-to-day cost is one share button per assistant turn; selection handling and image rendering only start when you actually share.
 
-- **Secret Gist Sharing**: Share selected conversations as Markdown to an unlisted, unindexed secret Gist with one click; the link is automatically copied to your clipboard.
-- **Owned by Your Account**: Created directly under your personal GitHub account using a local Personal Access Token (requires only minimal `gist` scope), safely stored in local browser storage without third-party proxying.
-- **Management & Permanent Deletion**: Includes a built-in management panel to inspect all shared Gists, copy links, or permanently delete them (the link immediately returns 404). Features aggressive cache-busting and immediate deletion state synchronization.
+## Install
 
-Performance testing: Everyday chat keeps only the lightweight share actions. Selection processing and image generation start only when sharing, with optimizations for multi-turn conversations.
-
-## Quick installation
-
-Add the plugin to the Web Profile with the DSH CLI, then restart `dsh web`:
+This repository ships through **GitHub Releases**. The `dsh-share` package on npm is stuck at 0.5.0 and does not support DSH 0.3, so do not install with `add dsh-share`.
 
 ```sh
-dsh plugin --profile web add dsh-share
+dsh plugin --profile web add github:luckykong/dsh-share#v0.7.1
 ```
 
-## Other installation methods
-
-Install a specific GitHub version:
+On desktop, use the `desktop` profile:
 
 ```sh
-dsh plugin --profile web add github:luckykong/dsh-share#v0.6.0
+dsh plugin --profile desktop add github:luckykong/dsh-share#v0.7.1
 ```
 
-Install from a local checkout:
+Restart DSH afterwards. Client bundles are mounted when the host boots, so a page refresh is not enough.
+
+Other options:
 
 ```sh
+# a specific release
+dsh plugin --profile web add github:luckykong/dsh-share#v0.7.0
+
+# local source, for development
 dsh plugin --profile web add /absolute/path/to/dsh-share
 ```
 
-After changing the source, run `corepack pnpm build`, then refresh the plugin with `dsh plugin --profile web add --force /absolute/path/to/dsh-share`.
+After editing the source, run `corepack pnpm build`, then `dsh plugin --profile web add --force /absolute/path/to/dsh-share`.
+
+## Compatibility
+
+| dsh-share | DeepSeek Harness | Notes |
+|---|---|---|
+| 0.7.x | `^0.2.3-alpha.2 \|\| ^0.3.0-rc.1` | Runs on React 19 alongside DSH; built against `0.3.0-rc.1` |
+| 0.6.x | `^0.1.7-rc.2 \|\| ^0.2.0-rc.2` | For older DSH releases, on React 18 |
+
+Share actions use the official `conversation.chat.assistant-actions` and `conversation.session.header.utilities` slots, and do not scan or modify the action bar DOM. Selection mode adds checkboxes through stable `data-*` attributes such as `data-chat-flow-kind`, and does not depend on CSS Module class names; changes to the conversation structure may require a plugin update.
+
+## Known limitations
+
+- Copying an image needs clipboard permission; without it you can still download the file
+- Unreachable remote images are skipped as transparent placeholders
+- Only fully loaded exchanges can be selected; scroll up first to load older content
+- A reply that is still streaming is exported as it stands, so wait for the turn to finish before sharing
 
 ## Development
 
-You can install dependencies, run tests, and build the project without a local DSH checkout:
+The project installs, tests, and builds without a local DSH checkout:
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -71,34 +84,24 @@ corepack pnpm test
 corepack pnpm build
 ```
 
-Run the full check with one command:
+Or run the whole check in one go:
 
 ```sh
 corepack pnpm verify
 ```
 
-DSH loads the files in `lib/` directly, so they must be committed with the source. After changing `src/`, rebuild and make sure `lib/` is up to date.
+`lib/` is what DSH loads, so it is committed alongside the source; rebuild and confirm `lib/` matches after touching `src/`.
 
-Run `corepack pnpm release:check` before a release. See [RELEASING.md](https://github.com/hellodigua/dsh-share/blob/main/RELEASING.md) for the GitHub-to-npm automation contract.
+The release procedure lives in [RELEASING.md](./RELEASING.md); run `corepack pnpm release:check` before publishing to validate the package boundary.
 
-## Compatibility
+## Relationship to upstream
 
-The development baseline is `@deepseek-ai/dsh 0.3.0-rc.1`, with a runtime dependency range of `^0.2.3-alpha.2 || ^0.3.0-rc.1` (React 19). Use dsh-share 0.6.0 on DSH 0.2.2-rc.5 and earlier. Share actions use the official `conversation.chat.assistant-actions` and `conversation.session.header.utilities` slots, and do not scan or modify the action bar DOM. Selection mode adds checkboxes through `data-chat-flow-kind` and other stable `data-*` attributes, and does not depend on CSS Module class names; changes to the conversation structure may require a plugin update.
-
-## Known limitations
-
-- Copying an image requires clipboard permission. You can still download it if permission is unavailable.
-- Unreadable remote resources are replaced with transparent placeholders.
-- Only fully loaded Q&As can be selected. Scroll upward first to load older content.
-
-## Acknowledgements
-
-This project is a fork and extension of [hellodigua/dsh-share](https://github.com/hellodigua/dsh-share) under the MIT License. Special thanks to @hellodigua for the architecture and foundations.
+This project is a derivative of [hellodigua/dsh-share](https://github.com/hellodigua/dsh-share). It adds GitHub Gist sharing and management, Markdown/HTML export, paged exports, and follows the DSH 0.2 and 0.3 interface changes. The original architecture is where all of this started — thanks to @hellodigua.
 
 ## License
 
-Licensed under the [MIT License](LICENSE). Licenses for dependencies bundled into the browser build are listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+[MIT](./LICENSE). Licenses of dependencies inlined into the browser bundle are listed in [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).
 
 ## Links
 
-Available on the [dshfind.com](https://dshfind.com) DSH plugin marketplace.
+Listed in the [dshfind.com](https://dshfind.com) DSH plugin marketplace.

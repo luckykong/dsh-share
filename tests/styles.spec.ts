@@ -37,3 +37,14 @@ describe('分享界面主题契约', () => {
     expect(choice).not.toContain('--dsw-alias-label-primary,')
   })
 })
+
+describe('分享图片的行内代码排版', () => {
+  it('行内代码保持行内流式排版，不被宿主的 inline-flex 盒子压窄断字', () => {
+    const inline = declarations('[data-dsh-share-card] [data-dsh-share-message] :where(:not(pre) > code)')
+    expect(inline).toContain('display: inline !important')
+    expect(inline).toContain('word-break: normal !important')
+    expect(inline).toContain('box-decoration-break: clone !important')
+    expect(inline).not.toContain('inline-flex')
+    expect(inline).not.toContain('word-break: break-word')
+  })
+})

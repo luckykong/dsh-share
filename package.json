@@ -1,6 +1,6 @@
 {
   "name": "dsh-share",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Share DSH Q&As or selected conversation groups as PNG, Markdown or secret GitHub Gists.",
   "author": "luckykong",
   "keywords": [

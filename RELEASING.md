@@ -1,5 +1,7 @@
 # 发布 dsh-share
 
+> 本仓库从 v0.6.0 起只在 GitHub 发布：workflow 里的 `npm publish` 已由 `ENABLE_NPM_PUBLISH` 开关关闭，npm 上的 `dsh-share` 停在 0.5.0。下文关于 npm Trusted Publisher 与 `npm publish` 的段落保留作未来恢复时的参考，当前生效的产物是 GitHub Release 上的 tarball。
+
 `dsh-share` 使用 GitHub tag 驱动 npm Trusted Publishing。仓库负责提供可重复验证的 npm 包；发布 workflow 负责校验 tag、执行 `npm publish --provenance`，并在发布成功后创建 GitHub Release。
 
 ## 本地与 CI 校验
