@@ -83,7 +83,7 @@ corepack pnpm verify
 
 ## 兼容性
 
-开发基线为 `@deepseek-ai/dsh 0.2.0-rc.2`，运行时依赖范围为 `^0.1.7-rc.2 || ^0.2.0-rc.2`。分享入口使用官方 `conversation.chat.assistant-actions` 和 `conversation.session.header.utilities` 插槽，不扫描或修改按钮栏 DOM。多选模式通过 `data-chat-flow-kind` 等稳定的 `data-*` 属性添加选择框，不依赖 CSS Module 生成的类名；DSH 调整对话结构后可能需要同步适配。
+开发基线为 `@deepseek-ai/dsh 0.3.0-rc.1`，运行时依赖范围为 `^0.2.3-alpha.2 || ^0.3.0-rc.1`（React 19）。0.2.2-rc.5 及更早的 DSH 请使用 dsh-share 0.6.0。分享入口使用官方 `conversation.chat.assistant-actions` 和 `conversation.session.header.utilities` 插槽，不扫描或修改按钮栏 DOM。多选模式通过 `data-chat-flow-kind` 等稳定的 `data-*` 属性添加选择框，不依赖 CSS Module 生成的类名；DSH 调整对话结构后可能需要同步适配。
 
 ## 已知限制
 

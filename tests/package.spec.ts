@@ -15,6 +15,7 @@ describe('DSH 插件清单', () => {
       scripts: Record<string, string>
       license: string
       dsh: { bundle: { patch: string }; client: { inject: string[]; platform: string } }
+      engines: { dsh: string; node: string }
       peerDependencies: Record<string, string>
       devDependencies: Record<string, string>
     }
@@ -48,10 +49,13 @@ describe('DSH 插件清单', () => {
       '@deepseek-ai/dsh-client-ui-conversation',
       '@deepseek-ai/dsh-client-ui-primitives',
     ])
-    expect(packageJson.peerDependencies.react).toBe('^18.2.0')
+    expect(packageJson.peerDependencies.react).toBe('^19.3.1')
+    expect(packageJson.peerDependencies['react-dom']).toBe('^19.3.1')
+    expect(packageJson.engines.dsh).toBe('^0.2.3-alpha.2 || ^0.3.0-rc.1')
+    expect(packageJson.engines.node).toBe('^24.22.3 || >=26.13.1')
     for (const name of packageJson.dsh.client.inject) {
-      expect(packageJson.peerDependencies[name]).toBe('^0.1.7-rc.2 || ^0.2.0-rc.2')
-      expect(packageJson.devDependencies[name]).toBe('0.2.0-rc.2')
+      expect(packageJson.peerDependencies[name]).toBe('^0.2.3-alpha.2 || ^0.3.0-rc.1')
+      expect(packageJson.devDependencies[name]).toBe('0.3.0-rc.1')
     }
     const changelog = await readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8')
     const escapedVersion = packageJson.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -65,8 +69,8 @@ describe('DSH 插件清单', () => {
       const declaration = await readFile(new URL(file, import.meta.url), 'utf8')
       expect(declaration).toContain(`from '${dependency}'`)
     }
-    expect(manifest.peerDependencies[dependency]).toBe('^0.1.7-rc.2 || ^0.2.0-rc.2')
-    expect(manifest.devDependencies[dependency]).toBe('0.2.0-rc.2')
+    expect(manifest.peerDependencies[dependency]).toBe('^0.2.3-alpha.2 || ^0.3.0-rc.1')
+    expect(manifest.devDependencies[dependency]).toBe('0.3.0-rc.1')
     expect(manifest.peerDependenciesMeta?.[dependency]?.optional).not.toBe(true)
   })
 
